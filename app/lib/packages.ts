@@ -70,20 +70,20 @@ export const packages: SellablePackage[] = [
       {
         key: "site-only",
         label: "سایت مطب",
-        amountToman: 45_000_000,
+        amountToman: 22_500_000,
         billing: "one_time",
       },
       {
         key: "site-blog",
         label: "سایت + بلاگ",
-        amountToman: 78_000_000,
+        amountToman: 39_000_000,
         billing: "one_time",
       },
       {
         key: "multi-specialty",
         label: "کلینیک چندتخصصی",
-        amountToman: 135_000_000,
-        priceNote: "از ۱۳۵,۰۰۰,۰۰۰ تومان",
+        amountToman: 67_500_000,
+        priceNote: "از ۶۷,۵۰۰,۰۰۰ تومان",
         billing: "one_time",
         description:
           "قیمت شروع؛ بسته به تعداد تخصص و صفحات ممکن است فاکتور نهایی تعدیل شود.",
@@ -99,8 +99,8 @@ export const packages: SellablePackage[] = [
       {
         key: "monthly",
         label: "پکیج ماهانه",
-        amountToman: 50_000_000,
-        priceNote: "از ۵۰,۰۰۰,۰۰۰ تومان",
+        amountToman: 25_000_000,
+        priceNote: "از ۲۵,۰۰۰,۰۰۰ تومان",
         billing: "monthly",
       },
     ],
