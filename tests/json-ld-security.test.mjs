@@ -21,7 +21,7 @@ function load(file, dependencies = {}) {
 
 const {serializeJsonLd, jsonLdScriptProps} = load('app/lib/json-ld.ts');
 const {pageSchema} = load('app/lib/page-schema.ts', {'./site': {siteUrl: 'https://medilinkapp.online'}});
-const {articleSchema, classifyHref, safeImageSrc} = load('app/lib/blog-markup.ts');
+const {articleSchema, classifyHref, safeImageSrc, parseTable} = load('app/lib/blog-markup.ts');
 
 const PAYLOAD = '</script><script>alert(document.domain)</script><!--';
 const render = (data) => renderToStaticMarkup(React.createElement('script', jsonLdScriptProps(data)));
@@ -102,4 +102,13 @@ test('source guard: no component may feed raw JSON.stringify to dangerouslySetIn
   const layout = fs.readFileSync('app/layout.tsx', 'utf8');
   assert.equal(count(layout, /dangerouslySetInnerHTML/g), 1);
   assert.ok(/dangerouslySetInnerHTML=\{\{ __html: GTM_HEAD_SNIPPET \}\}/.test(layout), 'the only remaining use is the constant GTM snippet');
+});
+
+test('parseTable: GFM table blocks become head/rows; other blocks stay null', () => {
+  const t = parseTable('| روز | موضوع |\n| --- | :---: |\n| ۱ | **آشنایی** |\n| ۲ |');
+  loose.deepEqual(t, {head: ['روز', 'موضوع'], rows: [['۱', '**آشنایی**'], ['۲', '']]});
+  assert.equal(parseTable('| a | b |\n| c | d |'), null); // no separator row
+  assert.equal(parseTable('متن با | پایپ\n| --- |'), null);
+  assert.equal(parseTable('- item | x'), null);
+  assert.equal(parseTable('| only header |'), null);
 });

@@ -83,3 +83,26 @@ export function articleSchema(post: Post) {
   }
   return { "@context": "https://schema.org", "@graph": graph };
 }
+
+export type Table = { head: string[]; rows: string[][] };
+
+function tableCells(line: string) {
+  return line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+}
+
+/**
+ * جدولِ مارک‌داونِ GFM (همه‌ی خطوطِ بلوک با «|» شروع می‌شوند و خطِ دوم جداکننده‌ی «| --- |» است) یا null.
+ * سلول‌ها متنِ خام‌اند و مثل پاراگراف با inline رندر می‌شوند؛ ردیفِ کوتاه/بلند به تعدادِ ستون‌های سرتیتر هم‌تراز می‌شود.
+ */
+export function parseTable(block: string): Table | null {
+  const lines = block.split("\n").map((l) => l.trim());
+  if (lines.length < 2 || !lines.every((l) => l.startsWith("|"))) return null;
+  const head = tableCells(lines[0]);
+  const sep = tableCells(lines[1]);
+  if (sep.length !== head.length || !sep.every((c) => /^:?-{3,}:?$/.test(c))) return null;
+  const rows = lines.slice(2).map((l) => {
+    const cells = tableCells(l);
+    return head.map((_, i) => cells[i] ?? "");
+  });
+  return { head, rows };
+}

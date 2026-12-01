@@ -66,6 +66,28 @@ export async function getPublishedPosts(): Promise<Post[]> {
   }
 }
 
+export type SitemapPost = { slug: string; lastModified: Date };
+
+/**
+ * فقط برای sitemap: برخلاف getPublishedPosts خطای دیتابیس را پرتاب می‌کند تا هرگز نقشه‌ای بدون پست ساخته نشود.
+ * lastModified = جدیدترینِ published_at و updated_at (ردیف زمان‌بندی‌شده قبل از انتشار ساخته می‌شود، پس published_at بزرگ‌تر است).
+ */
+export async function getSitemapPosts(): Promise<SitemapPost[]> {
+  const { data, error } = await createAppDbPublicClient()
+    .from("blog_posts")
+    .select("slug, published_at, updated_at")
+    .eq("published", true)
+    .lte("published_at", new Date().toISOString())
+    .order("published_at", { ascending: false });
+  if (error) throw new Error(`[sitemap] reading posts failed: ${error.message}`);
+  if (!data) throw new Error("[sitemap] reading posts returned no data");
+  return (data as { slug: string; published_at: string; updated_at: string | null }[]).map((row) => {
+    const published = new Date(row.published_at).getTime();
+    const updated = row.updated_at ? new Date(row.updated_at).getTime() : 0;
+    return { slug: row.slug, lastModified: new Date(Math.max(published, updated)) };
+  });
+}
+
 export async function getPost(slug: string): Promise<Post | null> {
   try {
     const { data, error } = await createAppDbPublicClient()

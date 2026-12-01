@@ -7,7 +7,7 @@ import BlogCover from "@/app/components/BlogCover";
 import Reveal from "@/app/components/Reveal";
 import { getPublishedPosts, getPost } from "@/app/lib/blog";
 import { jsonLdScriptProps } from "@/app/lib/json-ld";
-import { articleSchema, classifyHref, safeImageSrc } from "@/app/lib/blog-markup";
+import { articleSchema, classifyHref, parseTable, safeImageSrc } from "@/app/lib/blog-markup";
 import { ctaForPost } from "@/app/lib/blog-cta";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -69,7 +69,7 @@ function inline(text: string) {
   });
 }
 
-// هر بلوک متن (جداشده با خط خالی) می‌تواند تیتر «## »/«### »، لیست «- »، تصویر «![alt](url)» یا پاراگراف باشد.
+// هر بلوک متن (جداشده با خط خالی) می‌تواند تیتر «## »/«### »، لیست «- »، تصویر «![alt](url)»، جدول «| … |» یا پاراگراف باشد.
 function renderBlock(block: string, key: number) {
   if (block.startsWith("### ")) {
     return (
@@ -100,6 +100,35 @@ function renderBlock(block: string, key: number) {
         loading="lazy"
         className="w-full h-auto rounded-2xl"
       />
+    );
+  }
+  const table = parseTable(block);
+  if (table) {
+    return (
+      <div key={key} className="overflow-x-auto rounded-2xl border border-cream-300">
+        <table className="w-full text-sm text-ink-700 leading-relaxed">
+          <thead className="bg-cream-100 text-ink-900">
+            <tr>
+              {table.head.map((cell, j) => (
+                <th key={j} scope="col" className="px-4 py-3 text-right font-bold">
+                  {inline(cell)}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {table.rows.map((row, r) => (
+              <tr key={r} className="border-t border-cream-200">
+                {row.map((cell, j) => (
+                  <td key={j} className="px-4 py-3 align-top">
+                    {inline(cell)}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     );
   }
   const lines = block.split("\n");
