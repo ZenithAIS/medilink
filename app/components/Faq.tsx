@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { jsonLdScriptProps } from "@/app/lib/json-ld";
 import Accordion from "./Accordion";
 import Reveal from "./Reveal";
 import { faqGroups } from "@/app/lib/faq";
@@ -15,9 +16,7 @@ export default function Faq() {
   return (
     <section id="faq" className="py-24 bg-white">
       <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+        {...jsonLdScriptProps({
             "@context": "https://schema.org",
             "@type": "FAQPage",
             "@id": "https://medilinkapp.online#faq",
@@ -26,8 +25,7 @@ export default function Faq() {
               name: item.q,
               acceptedAnswer: { "@type": "Answer", text: item.a },
             })),
-          }),
-        }}
+          })}
       />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
