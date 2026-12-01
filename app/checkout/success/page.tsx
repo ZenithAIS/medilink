@@ -39,7 +39,7 @@ export default async function CheckoutSuccessPage({ searchParams }: Props) {
             ? "تیم مدیلینک در کمتر از یک روز کاری برای راه‌اندازی با شما تماس می‌گیرد."
             : awaitingPayment
               ? "تیم مدیلینک در کمتر از یک روز کاری برای هماهنگی پرداخت (کارت‌به‌کارت یا فاکتور رسمی) و راه‌اندازی با شما تماس می‌گیرد."
-              : "برای پیگیری وضعیت پرداخت با پشتیبانی مدیلینک تماس بگیرید."
+              : "برای پیگیری وضعیت پرداخت در واتساپ به پشتیبانی مدیلینک پیام بدهید."
         }
       />
       <section className="py-16 bg-white">
@@ -70,7 +70,7 @@ export default async function CheckoutSuccessPage({ searchParams }: Props) {
           </Link>
           <p className="text-xs text-ink-400 mt-6">
             سوالی دارید؟{" "}
-            <a href={contact.phoneHref} className="text-brand-600 hover:underline" dir="ltr">
+            <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" className="text-brand-600 hover:underline" dir="ltr">
               {contact.phone}
             </a>
           </p>

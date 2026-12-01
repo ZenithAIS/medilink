@@ -117,7 +117,7 @@ export default function TermsPage() {
               >
                 {contact.email}
               </a>{" "}
-              یا شماره‌ی {contact.phone} تماس بگیرید.
+              یا در واتساپ به شماره‌ی {contact.phone} پیام بدهید.
             </p>
           </Reveal>
         </div>

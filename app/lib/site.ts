@@ -54,6 +54,7 @@ export const navLinks = [
   { label: "محصولات", href: "/products" },
   { label: "خدمات", href: "/services" },
   { label: "تعرفه‌ها", href: "/pricing" },
+  { label: "ماشین‌حساب ضرر", href: "/calculator" },
   { label: "نتایج", href: "/clients" },
   { label: "بلاگ", href: "/blog" },
   { label: "درباره‌ی ما", href: "/about" },

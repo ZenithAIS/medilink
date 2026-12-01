@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { jsonLdScriptProps } from "@/app/lib/json-ld";
 import { notFound } from "next/navigation";
 import Accordion from "@/app/components/Accordion";
 import Figure from "@/app/components/Figure";
@@ -186,9 +187,7 @@ export default async function ServiceDetailPage({ params }: Props) {
           </h2>
           <Accordion items={faqs} />
           <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify({
+            {...jsonLdScriptProps({
                 "@context": "https://schema.org",
                 "@type": "FAQPage",
                 "@id": `https://medilinkapp.online/services/${slug}#faq`,
@@ -197,8 +196,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                   name: item.q,
                   acceptedAnswer: { "@type": "Answer", text: item.a },
                 })),
-              }),
-            }}
+              })}
           />
         </div>
       </section>

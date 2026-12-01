@@ -94,11 +94,13 @@ export default function Footer() {
             <ul className="space-y-2 text-sm mt-6">
               <li>
                 <a
-                  href={contact.phoneHref}
+                  href={contact.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="hover:text-brand-300 transition-colors"
                   dir="ltr"
                 >
-                  {contact.phone}
+                  واتساپ {contact.phone}
                 </a>
               </li>
               <li>

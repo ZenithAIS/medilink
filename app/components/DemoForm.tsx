@@ -9,7 +9,7 @@ import Reveal from "./Reveal";
 const initialState: LeadState = { status: "idle" };
 
 const CONTACT = [
-  { title: "تلفن و واتساپ", value: contact.phone, href: contact.phoneHref },
+  { title: "واتساپ", value: contact.phone, href: contact.whatsapp },
   { title: "ایمیل", value: contact.email, href: `mailto:${contact.email}` },
 ];
 
