@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { trialUrl } from "@/app/lib/site";
 import DemoRequestButton from "./DemoRequestButton";
 import Figure from "./Figure";
@@ -48,6 +49,11 @@ export default function Hero() {
             </div>
             <p className="mt-3 text-sm text-ink-400 text-center lg:text-right">
               بدون کارت بانکی · بدون قرارداد · راه‌اندازی در چند دقیقه
+            </p>
+            <p className="mt-2 text-sm text-center lg:text-right">
+              <Link href="/calculator" className="font-bold text-brand-600 hover:underline">
+                نیامدن بیمار ماهی چقدر برایتان خرج دارد؟ حساب کنید ←
+              </Link>
             </p>
           </div>
 

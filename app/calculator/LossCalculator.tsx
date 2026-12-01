@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { contact } from "@/app/lib/site";
+import { contact, trialUrl, TRIAL_DAYS } from "@/app/lib/site";
 
 function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return <div className={`rounded-2xl bg-white p-[22px] shadow-sm ${className}`}>{children}</div>;
@@ -116,10 +116,10 @@ export function LossCalculator() {
           رزرو دموی ۲۰ دقیقه‌ای در واتساپ
         </a>
         <a
-          href={contact.phoneHref}
+          href={trialUrl}
           className="inline-flex flex-1 items-center justify-center rounded-[13px] border border-cream-200 bg-white px-[18px] py-[12px] text-sm font-extrabold text-ink-700"
         >
-          تماس: {contact.phone}
+          ثبت‌نام و {TRIAL_DAYS.toLocaleString("fa-IR")} روز استفاده‌ی رایگان
         </a>
       </div>
     </div>

@@ -15,7 +15,7 @@ export default function CheckoutFailedPage() {
         badge="پرداخت ناموفق"
         title="پرداخت شما"
         highlight="انجام نشد"
-        description="مبلغی از حساب شما کسر نشده است. می‌توانید دوباره تلاش کنید یا با پشتیبانی تماس بگیرید."
+        description="مبلغی از حساب شما کسر نشده است. می‌توانید دوباره تلاش کنید یا در واتساپ به پشتیبانی پیام بدهید."
       />
       <section className="py-16 bg-white">
         <div className="max-w-md mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
@@ -27,7 +27,7 @@ export default function CheckoutFailedPage() {
           </Link>
           <p className="text-xs text-ink-400">
             سوالی دارید؟{" "}
-            <a href={contact.phoneHref} className="text-brand-600 hover:underline" dir="ltr">
+            <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" className="text-brand-600 hover:underline" dir="ltr">
               {contact.phone}
             </a>
           </p>

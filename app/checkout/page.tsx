@@ -85,7 +85,7 @@ export default async function CheckoutPage({ searchParams }: Props) {
           badge="خرید"
           title="این بسته آنلاین"
           highlight="قابل خرید نیست"
-          description="برای این مورد، ابتدا با تیم مدیلینک تماس بگیرید تا تعرفه‌ی دقیق را اعلام کنیم."
+          description="برای این مورد، اول در واتساپ به تیم مدیلینک پیام بدهید تا تعرفه‌ی دقیق را اعلام کنیم."
         />
         <div className="py-16 text-center space-y-4">
           <Link
@@ -123,7 +123,7 @@ export default async function CheckoutPage({ searchParams }: Props) {
           </Reveal>
           <p className="text-center text-xs text-ink-400 mt-6">
             سوالی دارید؟{" "}
-            <a href={contact.phoneHref} className="text-brand-600 hover:underline" dir="ltr">
+            <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" className="text-brand-600 hover:underline" dir="ltr">
               {contact.phone}
             </a>
           </p>
