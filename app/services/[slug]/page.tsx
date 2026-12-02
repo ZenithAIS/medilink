@@ -7,6 +7,7 @@ import Figure from "@/app/components/Figure";
 import FlowDiagram from "@/app/components/FlowDiagram";
 import ProductMockup from "@/app/components/ProductMockup";
 import FinalCta from "@/app/components/FinalCta";
+import RelatedGuides from "@/app/components/RelatedGuides";
 import Reveal from "@/app/components/Reveal";
 import { services, getService } from "@/app/lib/services";
 import { checkoutHrefForSlug } from "@/app/lib/packages";
@@ -200,6 +201,8 @@ export default async function ServiceDetailPage({ params }: Props) {
           />
         </div>
       </section>
+
+      <RelatedGuides slug={slug} />
 
       <FinalCta />
     </main>

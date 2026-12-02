@@ -6,6 +6,7 @@ import Figure from "@/app/components/Figure";
 import FlowDiagram from "@/app/components/FlowDiagram";
 import ProductMockup from "@/app/components/ProductMockup";
 import FinalCta from "@/app/components/FinalCta";
+import RelatedGuides from "@/app/components/RelatedGuides";
 import Reveal from "@/app/components/Reveal";
 import { products, getProduct } from "@/app/lib/products";
 import { checkoutHrefForSlug } from "@/app/lib/packages";
@@ -271,6 +272,8 @@ export default async function ProductPage({ params }: Props) {
           <Accordion items={faqs} />
         </div>
       </section>
+
+      <RelatedGuides slug={product.slug} />
 
       <FinalCta />
     </main>
