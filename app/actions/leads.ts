@@ -5,6 +5,7 @@ import { createAppDbServiceClient } from "@/app/lib/app-db/server";
 import { CLINIC_TYPES } from "@/app/lib/clinic-types";
 import { siteUrl } from "@/app/lib/site";
 import { latinDigits, sendTelegramMessage, sendTelegramSticker } from "@/app/lib/telegram";
+import { sendToCrm } from "@/app/lib/crm-forms";
 
 
 const LeadSchema = z.object({
@@ -67,6 +68,8 @@ export async function submitLead(
     console.error("[submitLead]", err);
   }
 
+  const inCrm = await sendToCrm({ name, phone, clinic_type: clinicType, message: message || "", page_url: siteUrl, form_name: "فرم مشاوره سایت" });
+
   await sendTelegramSticker(`${siteUrl}/images/telegram-sticker.webp`);
   const notified = await sendTelegramMessage(
     `درخواست جدید از فرم سایت\n\nنام: ${name}\nشماره تماس: ${latinDigits(phone)}\nنوع کلینیک: ${clinicType}${
@@ -74,7 +77,7 @@ export async function submitLead(
     }`
   );
 
-  if (!saved && !notified) {
+  if (!saved && !notified && !inCrm) {
     return {
       status: "error",
       message: "ثبت درخواست ناموفق بود. لطفاً دوباره تلاش کنید.",

@@ -3,6 +3,7 @@
 import { z } from "zod";
 import { createAppDbServiceClient } from "@/app/lib/app-db/server";
 import { latinDigits, sendTelegramMessage, sendTelegramSticker } from "@/app/lib/telegram";
+import { sendToCrm } from "@/app/lib/crm-forms";
 import { siteUrl } from "@/app/lib/site";
 
 const DemoSchema = z.object({
@@ -66,12 +67,14 @@ export async function submitDemoRequest(
     console.error("[submitDemoRequest]", err);
   }
 
+  const inCrm = await sendToCrm({ name, whatsapp, email, page_url: siteUrl, form_name: "درخواست دمو" });
+
   await sendTelegramSticker(`${siteUrl}/images/telegram-sticker.webp`);
   const notified = await sendTelegramMessage(
     `درخواست دموی جدید\n\nنام: ${name}\nواتساپ: ${latinDigits(whatsapp)}\nایمیل: ${email}`
   );
 
-  if (!saved && !notified) {
+  if (!saved && !notified && !inCrm) {
     return {
       status: "error",
       message: "ثبت درخواست ناموفق بود. لطفاً دوباره تلاش کنید.",
