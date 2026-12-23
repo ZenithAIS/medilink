@@ -7,8 +7,9 @@ import { faqGroups } from "@/app/lib/faq";
 /* سکشن صفحه‌ی خانه: پرتکرارترین پرسش‌ها؛ فهرست کامل در /faq است. */
 const highlights = [
   ...faqGroups[0].items.slice(0, 2),
-  ...faqGroups[1].items.slice(0, 1),
+  ...faqGroups[1].items.slice(3, 4),
   ...faqGroups[2].items.slice(0, 1),
+  ...faqGroups[2].items.slice(3, 4),
   ...faqGroups[3].items.slice(0, 1),
 ];
 

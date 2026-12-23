@@ -9,15 +9,17 @@ export default function Products() {
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-2 bg-brand-50 border border-brand-100 text-brand-700 px-4 py-2 rounded-full text-sm font-medium mb-4">
             <span className="w-2 h-2 bg-brand-400 rounded-full animate-pulse-ring"></span>
-            محصولات ما
+            یک نرم‌افزار، پنج بخش
           </div>
           <h2 className="text-4xl md:text-5xl font-black text-ink-900 mb-4">
-            همه‌ی ابزارهای کلینیک
+            بخش‌های مدیلینک
             <br />
-            <span className="gradient-text">برای کل مسیر بیمار</span>
+            <span className="gradient-text">همه در یک اشتراک</span>
           </h2>
           <p className="text-ink-400 max-w-xl mx-auto text-base leading-relaxed">
-            از همان بخشی شروع کنید که امروز بیشترین وقت منشی را می‌گیرد.
+            همه‌ی این‌ها بخش‌های یک پنل‌اند و
+            با یک حساب کنار هم کار می‌کنند. بخش‌هایی که هنوز کامل راه نیفتاده‌اند
+            برچسب «به‌زودی» دارند.
           </p>
         </div>
 
@@ -74,7 +76,7 @@ export default function Products() {
             href="/products"
             className="inline-block border-2 border-cream-300 text-ink-700 px-8 py-3 rounded-xl text-sm font-bold hover:border-brand-300 hover:text-brand-600 transition-all"
           >
-            مشاهده‌ی همه‌ی محصولات
+            دیدن همه‌ی بخش‌ها
           </Link>
         </p>
       </div>

@@ -2,6 +2,8 @@ import Hero from "./components/Hero";
 import TrustBar from "./components/TrustBar";
 import ProblemSolution from "./components/ProblemSolution";
 import Products from "./components/Products";
+import FeatureShowcase from "./components/FeatureShowcase";
+import PricingSummary from "./components/PricingSummary";
 import ProductVideo from "./components/ProductVideo";
 import HowItWorks from "./components/HowItWorks";
 import Stats from "./components/Stats";
@@ -20,8 +22,10 @@ export default function Home() {
       <ProductVideo />
       <ProblemSolution />
       <Products />
+      <FeatureShowcase />
       <HowItWorks />
       <Stats />
+      <PricingSummary />
       <Commitments />
       <LatestPosts />
       <Faq />

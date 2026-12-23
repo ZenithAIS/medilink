@@ -24,7 +24,6 @@ export const contact = {
   phone: "۰۹۰۵ ۱۸۸ ۱۱۲۹",
   phoneHref: `tel:+${phoneE164}`,
   whatsapp: `https://wa.me/${phoneE164}`,
-  email: "info@dmsafir.com",
 };
 
 export const socials = [
@@ -34,12 +33,12 @@ export const socials = [
     href: "https://www.linkedin.com/company/medilinkapp/",
   },
   {
-    label: "اینستاگرام",
+    label: "اینستاگرام مدیلینک",
     handle: "medilink_agency",
     href: "https://instagram.com/medilink_agency",
   },
   {
-    label: "تلگرام",
+    label: "تلگرام مدیلینک",
     handle: "medilinkagency",
     href: "https://t.me/medilinkagency",
   },
@@ -49,6 +48,10 @@ export const socials = [
     href: contact.whatsapp,
   },
 ];
+
+/** متن آماده‌ی پیام واتساپ برای درخواست دمو. */
+export const whatsappDemoText = "سلام، برای دموی مدیلینک پیام دادم.";
+export const whatsappDemoHref = `${contact.whatsapp}?text=${encodeURIComponent(whatsappDemoText)}`;
 
 export const navLinks = [
   { label: "محصولات", href: "/products" },

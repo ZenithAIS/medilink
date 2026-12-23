@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 export const alt =
-  "مدیلینک | سیستم‌های هوش مصنوعی و اتوماسیون کلینیکی و پزشکی";
+  "مدیلینک | نرم‌افزار نوبت‌دهی، پرونده و مدیریت کلینیک";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

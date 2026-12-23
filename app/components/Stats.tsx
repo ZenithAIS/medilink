@@ -1,4 +1,4 @@
-import { IconDashboard, IconChat, IconShield, IconClock } from "./Icons";
+import { IconDashboard, IconCalendar, IconShield, IconClock } from "./Icons";
 import Reveal from "./Reveal";
 
 /**
@@ -9,8 +9,8 @@ import Reveal from "./Reveal";
  * راستی‌آزمایی است. وقتی نتایج واقعی از کلینیک‌ها جمع شد، جایگزین شوند.
  */
 const facts = [
-  { Icon: IconDashboard, value: "۵", label: "سیستم یکپارچه", tone: "bg-brand-50 text-brand-600" },
-  { Icon: IconChat, value: "۲۴/۷", label: "پاسخ‌گویی خودکار", tone: "bg-good-50 text-good-600" },
+  { Icon: IconDashboard, value: "۵", label: "بخش در یک اشتراک", tone: "bg-brand-50 text-brand-600" },
+  { Icon: IconCalendar, value: "۲۴ ساعته", label: "رزرو آنلاین بیمار", tone: "bg-good-50 text-good-600" },
   { Icon: IconClock, value: "< ۱ روز", label: "زمان راه‌اندازی", tone: "bg-violet-50 text-violet-500" },
   { Icon: IconShield, value: "۱۴ روز", label: "دوره‌ی آزمایشی رایگان", tone: "bg-cool-50 text-cool-500" },
 ];

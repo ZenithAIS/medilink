@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { trialUrl, whatsappDemoHref } from "@/app/lib/site";
 import PageHero from "@/app/components/PageHero";
 import FinalCta from "@/app/components/FinalCta";
 import {
@@ -14,7 +14,7 @@ import Reveal from "@/app/components/Reveal";
 export const metadata: Metadata = {
   title: "نتایج و سنجش | مدیلینک",
   description:
-    "چه شاخص‌هایی را برای کلینیک شما می‌سنجیم، چطور گزارش می‌دهیم، و چه زمانی مطالعه‌ی موردی منتشر می‌کنیم.",
+    "در ۱۴ روز آزمایشی مدیلینک چه چیزهایی را روی کلینیک خودتان می‌بینید، و دعوت از اولین کلینیک‌ها.",
   alternates: { canonical: "/clients" },
 };
 
@@ -33,7 +33,7 @@ const metrics = [
     Icon: IconCalendar,
     tone: "bg-brand-50 text-brand-600",
     title: "نرخ عدم‌حضور",
-    body: "نسبت نوبت‌هایی که بیمار در آن‌ها حاضر نشده، پیش و پس از فعال شدن یادآوری خودکار.",
+    body: "چند درصد نوبت‌ها بیمار نیامده؛ اول وضعیت فعلی را ثبت می‌کنیم تا بعد از راه افتادن یادآوری پیامکی بشود مقایسه کرد.",
   },
   {
     Icon: IconClock,
@@ -44,8 +44,8 @@ const metrics = [
   {
     Icon: IconChat,
     tone: "bg-violet-50 text-violet-500",
-    title: "پاسخ‌گویی به بیمار",
-    body: "تعداد پیام‌های دریافتی، سهم پاسخ خودکار، و میانگین زمان تا اولین پاسخ.",
+    title: "رزرو آنلاین",
+    body: "چند نوبت را بیمار خودش آنلاین گرفته، چندتایش بیرون از ساعت کاری، و منشی چقدر طول کشیده تا تأییدشان کند.",
   },
   {
     Icon: IconChart,
@@ -64,7 +64,7 @@ const method = [
   {
     step: "۲",
     title: "اندازه‌گیری پیوسته",
-    body: "شاخص‌ها از روز اول به‌صورت خودکار جمع می‌شوند، نه با تخمین یا گزارش دستی.",
+    body: "آمار از روز اول خودبه‌خود در پنل جمع می‌شود و لازم نیست کسی دستی حساب کند.",
   },
   {
     step: "۳",
@@ -78,18 +78,18 @@ export default function ClientsPage() {
     <main>
       <PageHero
         badge="نتایج و سنجش"
-        title="نتیجه را"
-        highlight="با عدد نشان می‌دهیم"
-        description="به‌جای ادعا، شاخص‌های کلینیک شما را از روز اول می‌سنجیم و گزارش می‌دهیم."
+        title="در ۱۴ روز آزمایشی"
+        highlight="چه چیزی را می‌بینید"
+        description="مدیلینک تازه راه افتاده و هنوز عدد مشتری نداریم که نشان بدهیم. به‌جایش می‌گوییم در دوره‌ی آزمایشی چه چیزهایی را روی کلینیک خودتان می‌بینید."
       />
 
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-4xl font-black text-ink-900 mb-4 text-center">
-            چه چیزی را می‌سنجیم
+            آنچه در دوره‌ی آزمایشی می‌سنجیم
           </h2>
           <p className="text-ink-400 text-center max-w-xl mx-auto mb-12 text-base leading-relaxed">
-            این چهار شاخص برای بیشتر کلینیک‌ها بیشترین اثر مالی را دارند.
+            این چهار مورد را از روز اول در گزارش‌های پنل خودتان می‌بینید.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -149,24 +149,35 @@ export default function ClientsPage() {
               <IconShield className="h-6 w-6" />
             </div>
             <h2 className="text-2xl font-black text-ink-900 mb-3">
-              مطالعه‌ی موردی، فقط با داده‌ی واقعی
+              جای اولین کلینیک‌ها خالی است
             </h2>
             <p className="text-ink-700 text-sm leading-relaxed mb-4">
-              ترجیح می‌دهیم این صفحه فعلاً خالی از عدد باشد تا اینکه با ارقام
-              ساخته‌شده پر شود. هر مطالعه‌ی موردی که اینجا منتشر شود، بر پایه‌ی
-              داده‌ی اندازه‌گیری‌شده و با رضایت کتبی همان کلینیک خواهد بود.
+              دنبال چند کلینیک پوست، مو، لیزر یا دندانپزشکی هستیم که جزو اولین
+              کلینیک‌های مدیلینک باشند. راه‌اندازی و آوردن اطلاعات قبلی را خودمان
+              انجام می‌دهیم، هر هفته حالتان را می‌پرسیم و هر ایرادی ببینید زود
+              درست می‌کنیم. چیزهایی هم که می‌خواهید زودتر به نرم‌افزار اضافه
+              می‌شود.
             </p>
             <p className="text-ink-700 text-sm leading-relaxed">
-              اگر می‌خواهید بدانید مدیلینک روی کلینیک شما چه اثری می‌گذارد، در
-              جلسه‌ی دمو وضعیت فعلی‌تان را با هم بررسی می‌کنیم و صادقانه
-              می‌گوییم کجا کمک می‌کند و کجا نه.
+              هر نتیجه‌ای که بعدها اینجا بیاید، از آمار واقعی همان کلینیک‌هاست و
+              فقط با اجازه‌ی کتبی خودشان منتشر می‌شود.
             </p>
-            <Link
-              href="/contact"
-              className="mt-6 inline-block gradient-primary text-white px-6 py-3 rounded-xl text-sm font-bold hover:opacity-90 transition-opacity"
-            >
-              درخواست دمو رایگان
-            </Link>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a
+                href={trialUrl}
+                className="inline-block gradient-primary text-white px-6 py-3 rounded-xl text-sm font-bold hover:opacity-90 transition-opacity"
+              >
+                ثبت‌نام و شروع رایگان
+              </a>
+              <a
+                href={whatsappDemoHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block border-2 border-brand-300 text-brand-600 px-6 py-3 rounded-xl text-sm font-bold hover:bg-brand-50 transition-colors"
+              >
+                پیام در واتساپ
+              </a>
+            </div>
           </Reveal>
         </div>
       </section>
