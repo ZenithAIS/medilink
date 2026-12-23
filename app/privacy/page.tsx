@@ -101,14 +101,16 @@ export default function PrivacyPage() {
               تماس درباره‌ی حریم خصوصی
             </h2>
             <p className="text-ink-700 text-sm leading-relaxed">
-              برای هر پرسش یا درخواست مربوط به داده‌های خود با{" "}
+              برای هر پرسش یا درخواست مربوط به داده‌های خود در واتساپ به شماره‌ی{" "}
               <a
-                href={`mailto:${contact.email}`}
+                href={contact.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-brand-600 hover:underline"
               >
-                {contact.email}
+                {contact.phone}
               </a>{" "}
-              در تماس باشید.
+              پیام بدهید.
             </p>
           </Reveal>
         </div>

@@ -1,15 +1,11 @@
 import type { CSSProperties } from "react";
 import { IconWhatsApp } from "./Icons";
-import { contact } from "@/app/lib/site";
-
-const text = encodeURIComponent(
-  "سلام، برای دریافت دمو سیستم‌های مدیلینک تماس گرفتم."
-);
+import { whatsappDemoHref } from "@/app/lib/site";
 
 export default function WhatsAppButton() {
   return (
     <a
-      href={`${contact.whatsapp}?text=${text}`}
+      href={whatsappDemoHref}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="گفتگو در واتساپ"

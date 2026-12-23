@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { products } from "@/app/lib/products";
 import { services } from "@/app/lib/services";
-import { adminUrl, contact, navLinks, socials } from "@/app/lib/site";
+import { adminUrl, contact, navLinks, socials, whatsappDemoHref } from "@/app/lib/site";
 import NewsletterForm from "./NewsletterForm";
 
 export default function Footer() {
@@ -16,8 +16,8 @@ export default function Footer() {
               </span>
             </Link>
             <p className="mt-4 text-sm leading-relaxed max-w-sm">
-              مدیلینک ارائه‌دهنده‌ی سیستم‌های هوش مصنوعی و اتوماسیون برای
-              کلینیک‌ها و مراکز پزشکی است — از پذیرش تا پیگیری بیمار.
+              مدیلینک نرم‌افزار نوبت‌دهی، پرونده و مدیریت کلینیک است؛ از رزرو
+              نوبت تا پیگیری بیمار، همه در یک پنل.
             </p>
 
             <NewsletterForm />
@@ -94,22 +94,13 @@ export default function Footer() {
             <ul className="space-y-2 text-sm mt-6">
               <li>
                 <a
-                  href={contact.whatsapp}
+                  href={whatsappDemoHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-brand-300 transition-colors"
                   dir="ltr"
                 >
                   واتساپ {contact.phone}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`mailto:${contact.email}`}
-                  className="hover:text-brand-300 transition-colors"
-                  dir="ltr"
-                >
-                  {contact.email}
                 </a>
               </li>
             </ul>

@@ -31,9 +31,9 @@ const shabnam = localFont({
 });
 
 const title =
-  "مدیلینک | نرم‌افزار مدیریت مطب و کلینیک با هوش مصنوعی";
+  "مدیلینک | نرم‌افزار نوبت‌دهی، پرونده و مدیریت کلینیک (دستیار هوش مصنوعی به‌زودی)";
 const description =
-  "کلینیک شما را هوشمند می‌کنیم — از پذیرش تا پیگیری بیمار، با هوش مصنوعی. سامانه‌ی مدیریت کلینیک، نوبت‌دهی خودکار، ربات پاسخ‌گو و گزارش‌های هوشمند.";
+  "یک نرم‌افزار برای کل کلینیک: نوبت‌دهی آنلاین، پرونده‌ی بیمار، صندوق و حسابداری، چند پزشک و چند شعبه و گزارش‌های کلینیک. دستیار هوش مصنوعی برای جواب دادن به بیمار هم به‌زودی اضافه می‌شود.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -88,13 +88,11 @@ const jsonLd = {
       logo: { "@type": "ImageObject", url: `${siteUrl}/apple-icon`, width: 180, height: 180 },
       description,
       areaServed: "IR",
-      email: contact.email,
       sameAs: socials.map((s) => s.href),
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "sales",
         telephone: contact.phoneHref.replace("tel:", ""),
-        email: contact.email,
         availableLanguage: ["fa"],
       },
     },

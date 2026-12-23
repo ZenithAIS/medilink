@@ -1,21 +1,29 @@
 import { IconPhoneMissed, IconClock, IconUserMinus } from "./Icons";
 import Reveal from "./Reveal";
 
-const items = [
+const items: {
+  Icon: typeof IconClock;
+  problem: string;
+  solution: string;
+  soon?: string;
+}[] = [
   {
     Icon: IconPhoneMissed,
     problem: "تماس‌های بی‌پاسخ",
-    solution: "ربات پاسخ‌گو شبانه‌روز جواب می‌دهد و نوبت ثبت می‌کند.",
+    solution:
+      "بیمار ۲۴ ساعته آنلاین نوبت می‌گیرد و درخواستش در صف منشی می‌نشیند تا با یک کلیک تأیید کند.",
+    soon: "دستیار هوش مصنوعی که به پیام بیمار جواب بدهد: به‌زودی",
   },
   {
     Icon: IconClock,
     problem: "کار تکراری منشی",
-    solution: "یادآوری و پیگیری، خودکار. تیم شما وقت آزاد می‌کند.",
+    solution: "نوبت، پرونده و صندوق در یک پنل؛ دیگر لازم نیست چند دفتر را ورق بزنید.",
+    soon: "یادآوری پیامکی خودکار: به‌زودی (در حال راه‌اندازی با sms.ir)",
   },
   {
     Icon: IconUserMinus,
     problem: "بیمارانی که برنمی‌گردند",
-    solution: "پیگیری خودکار، بیمار را در زمان درست برمی‌گرداند.",
+    solution: "دوره‌های درمان و جلسه‌های باقی‌مانده‌ی هر بیمار در پرونده‌اش پیداست، پس می‌دانید چه کسی را باید خبر کنید.",
   },
 ];
 
@@ -25,14 +33,14 @@ export default function ProblemSolution() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-black text-ink-900 mb-4">
-            هر کلینیکی این سه مشکل را دارد
+            سه گرفتاری همیشگی کلینیک
             <br />
-            <span className="gradient-text">ما هر سه را حل می‌کنیم</span>
+            <span className="gradient-text">و کاری که مدیلینک امروز برایش می‌کند</span>
           </h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {items.map(({ Icon, problem, solution }, i) => (
+          {items.map(({ Icon, problem, solution, soon }, i) => (
             <Reveal
               key={problem}
               delay={i * 100}
@@ -43,6 +51,11 @@ export default function ProblemSolution() {
               </div>
               <h3 className="text-lg font-bold text-ink-900 mb-2">{problem}</h3>
               <p className="text-ink-400 text-sm leading-relaxed">{solution}</p>
+              {soon && (
+                <p className="mt-2 inline-block rounded-full bg-violet-50 px-2.5 py-0.5 text-xs font-bold text-violet-500">
+                  {soon}
+                </p>
+              )}
             </Reveal>
           ))}
         </div>

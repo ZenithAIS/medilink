@@ -28,14 +28,16 @@ export default function Hero() {
             </div>
 
             <h1 className="text-4xl md:text-5xl font-black text-ink-900 mb-6 leading-tight">
-              نرم‌افزار نوبت‌دهی و
+              یک نرم‌افزار برای کل کلینیک:
               <br />
-              <span className="gradient-text">مدیریت بیماران کلینیک</span>
+              <span className="gradient-text">نوبت‌دهی، پرونده و مدیریت</span>
             </h1>
 
             <p className="text-lg text-ink-700 max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
-              بیمار خودش آنلاین نوبت می‌گیرد، منشی همه‌ی نوبت‌ها را در یک تقویم
-              می‌بیند و پرونده و پیگیری هر بیمار یک‌جا می‌ماند.
+              بیمار خودش آنلاین نوبت می‌گیرد، منشی نوبت همه‌ی پزشک‌ها و شعبه‌ها
+              را در یک تقویم می‌بیند و پرونده، صندوق و گزارش‌های کلینیک یک‌جا
+              می‌ماند. می‌تواند جای نرم‌افزار فعلی‌تان را بگیرد، یا تا جابه‌جایی
+              اطلاعات کنار آن کار کند.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start items-stretch sm:items-center">

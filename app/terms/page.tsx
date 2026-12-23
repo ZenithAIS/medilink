@@ -110,14 +110,16 @@ export default function TermsPage() {
               پرسش درباره‌ی این شرایط
             </h2>
             <p className="text-ink-700 text-sm leading-relaxed">
-              با{" "}
+              در واتساپ به شماره‌ی{" "}
               <a
-                href={`mailto:${contact.email}`}
+                href={contact.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-brand-600 hover:underline"
               >
-                {contact.email}
+                {contact.phone}
               </a>{" "}
-              یا در واتساپ به شماره‌ی {contact.phone} پیام بدهید.
+              پیام بدهید.
             </p>
           </Reveal>
         </div>

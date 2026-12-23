@@ -3,14 +3,13 @@ import { useActionState } from "react";
 import { submitLead, type LeadState } from "@/app/actions/leads";
 import { CLINIC_TYPES } from "@/app/lib/clinic-types";
 import { IconShield } from "./Icons";
-import { contact, socials } from "@/app/lib/site";
+import { contact, socials, whatsappDemoHref } from "@/app/lib/site";
 import Reveal from "./Reveal";
 
 const initialState: LeadState = { status: "idle" };
 
 const CONTACT = [
-  { title: "واتساپ", value: contact.phone, href: contact.whatsapp },
-  { title: "ایمیل", value: contact.email, href: `mailto:${contact.email}` },
+  { title: "واتساپ", value: contact.phone, href: whatsappDemoHref },
 ];
 
 export default function DemoForm() {

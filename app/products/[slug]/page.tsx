@@ -105,6 +105,14 @@ export default async function ProductPage({ params }: Props) {
               <p className="text-lg text-ink-700 leading-relaxed mb-8">
                 {description}
               </p>
+              {product.soonNote && (
+                <p className="-mt-4 mb-8 rounded-xl border border-violet-100 bg-violet-50 px-4 py-3 text-sm leading-relaxed text-ink-700">
+                  <span className="ml-2 rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-violet-500">
+                    به‌زودی
+                  </span>
+                  {product.soonNote}
+                </p>
+              )}
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link
                   href="/contact"
@@ -126,7 +134,7 @@ export default async function ProductPage({ params }: Props) {
                 src={product.image}
                 alt={`اسکرین‌شات ${title}`}
                 placeholder=""
-                className="aspect-[4/3] rounded-2xl border border-cream-300 shadow-xl"
+                className="aspect-[9/16] w-full max-w-sm mx-auto rounded-2xl border border-cream-300 shadow-xl"
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
