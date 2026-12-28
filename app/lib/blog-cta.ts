@@ -4,6 +4,15 @@ export type BlogCta = { href: string; label: string; title: string; text: string
 
 const RULES: { test: RegExp; cta: BlogCta }[] = [
   {
+    test: /beauty|laser|skin-clinic/i,
+    cta: {
+      href: "/products/beauty-clinic-software",
+      label: "نرم‌افزار کلینیک زیبایی مدیلینک",
+      title: "جلسه‌های هر مراجع را در یک پرونده ببینید",
+      text: "نوبت، دوره‌های چندجلسه‌ای، رضایت‌نامه و صندوق کلینیک زیبایی در یک پنل.",
+    },
+  },
+  {
     test: /no-show|appointment|booking|prepaid|waitlist|نوبت/i,
     cta: {
       href: "/products/appointment-automation",

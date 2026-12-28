@@ -24,7 +24,7 @@ export default function Products() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {products.map(({ slug, title, description, Icon, comingSoon }, i) => (
+          {products.filter((p) => !p.solution).map(({ slug, title, description, Icon, comingSoon }, i) => (
             <Reveal key={slug} delay={i * 80}>
               <Link
                 href={`/products/${slug}`}

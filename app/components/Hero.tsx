@@ -28,9 +28,9 @@ export default function Hero() {
             </div>
 
             <h1 className="text-4xl md:text-5xl font-black text-ink-900 mb-6 leading-tight">
-              یک نرم‌افزار برای کل کلینیک:
+              نرم‌افزار مدیریت کلینیک مدیلینک
               <br />
-              <span className="gradient-text">نوبت‌دهی، پرونده و مدیریت</span>
+              <span className="gradient-text">نوبت‌دهی، پرونده و صندوق در یک پنل</span>
             </h1>
 
             <p className="text-lg text-ink-700 max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">

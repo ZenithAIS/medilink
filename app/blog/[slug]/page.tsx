@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import NewsletterCta from "@/app/components/NewsletterCta";
@@ -9,6 +10,7 @@ import { getPublishedPosts, getPost } from "@/app/lib/blog";
 import { jsonLdScriptProps } from "@/app/lib/json-ld";
 import { articleSchema, classifyHref, parseTable, safeImageSrc } from "@/app/lib/blog-markup";
 import { ctaForPost } from "@/app/lib/blog-cta";
+import { trialUrl } from "@/app/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -71,6 +73,8 @@ function inline(text: string) {
 
 // هر بلوک متن (جداشده با خط خالی) می‌تواند تیتر «## »/«### »، لیست «- »، تصویر «![alt](url)»، جدول «| … |» یا پاراگراف باشد.
 function renderBlock(block: string, key: number) {
+  // نشانه‌های جامانده‌ی ویرایش مثل <!--IMG2--> نباید به خواننده نشان داده شوند.
+  if (/^<!--[\s\S]*-->$/.test(block.trim())) return null;
   if (block.startsWith("### ")) {
     return (
       <h3 key={key} className="text-xl font-bold text-ink-900 pt-2">
@@ -156,6 +160,9 @@ export default async function BlogPostPage({ params }: Props) {
   const posts = await getPublishedPosts();
   const related = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
   const cta = ctaForPost(post.slug, post.category);
+  // کادر کوتاه وسط مقاله، پیش از سومین تیتر (پس از بخش دوم)؛ در مقاله‌ی کوتاه نمایش داده نمی‌شود.
+  const headings = post.body.flatMap((b, i) => (b.startsWith("## ") ? [i] : []));
+  const midCtaAt = headings.length > 3 ? headings[2] : -1;
 
   return (
     <main>
@@ -205,7 +212,29 @@ export default async function BlogPostPage({ params }: Props) {
           </p>
           <script {...jsonLdScriptProps(articleSchema(post))} />
           <div className="space-y-6">
-            {post.body.map((block, i) => renderBlock(block, i))}
+            {post.body.map((block, i) =>
+              i === midCtaAt ? (
+                <Fragment key={i}>
+                  <aside className="rounded-2xl border border-brand-100 bg-brand-50 p-5">
+                    <p className="mb-3 font-bold text-ink-900">{cta.title}</p>
+                    <div className="flex flex-wrap items-center gap-4 text-sm">
+                      <a
+                        href={trialUrl}
+                        className="gradient-primary rounded-xl px-5 py-3 font-bold text-white transition-opacity hover:opacity-90"
+                      >
+                        ۱۴ روز رایگان امتحان کنید
+                      </a>
+                      <Link href={cta.href} className="font-bold text-brand-600 underline underline-offset-4">
+                        {cta.label}
+                      </Link>
+                    </div>
+                  </aside>
+                  {renderBlock(block, i)}
+                </Fragment>
+              ) : (
+                renderBlock(block, i)
+              ),
+            )}
           </div>
 
           <div className="mt-12 rounded-2xl border border-brand-100 bg-brand-50 p-6">
