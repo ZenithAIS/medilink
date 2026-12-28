@@ -74,7 +74,7 @@ function inline(text: string) {
 // هر بلوک متن (جداشده با خط خالی) می‌تواند تیتر «## »/«### »، لیست «- »، تصویر «![alt](url)»، جدول «| … |» یا پاراگراف باشد.
 function renderBlock(block: string, key: number) {
   // نشانه‌های جامانده‌ی ویرایش مثل <!--IMG2--> نباید به خواننده نشان داده شوند.
-  if (/^<!--[\s\S]*-->$/.test(block.trim())) return null;
+  if (/^(<|&lt;)!--[\s\S]*--(>|&gt;)$/.test(block.trim())) return null;
   if (block.startsWith("### ")) {
     return (
       <h3 key={key} className="text-xl font-bold text-ink-900 pt-2">
