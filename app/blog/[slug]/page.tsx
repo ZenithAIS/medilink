@@ -5,10 +5,11 @@ import { notFound } from "next/navigation";
 import NewsletterCta from "@/app/components/NewsletterCta";
 import Figure from "@/app/components/Figure";
 import BlogCover from "@/app/components/BlogCover";
+import NoShowCalculator from "@/app/components/NoShowCalculator";
 import Reveal from "@/app/components/Reveal";
 import { getPublishedPosts, getPost } from "@/app/lib/blog";
 import { jsonLdScriptProps } from "@/app/lib/json-ld";
-import { articleSchema, classifyHref, parseTable, safeImageSrc } from "@/app/lib/blog-markup";
+import { articleSchema, classifyHref, parseMedia, parseTable, safeImageSrc } from "@/app/lib/blog-markup";
 import { ctaForPost } from "@/app/lib/blog-cta";
 import { trialUrl } from "@/app/lib/site";
 
@@ -104,6 +105,31 @@ function renderBlock(block: string, key: number) {
         loading="lazy"
         className="w-full h-auto rounded-2xl"
       />
+    );
+  }
+  if (block.startsWith("@[")) {
+    const media = parseMedia(block);
+    if (!media) return null;
+    if (media.kind === "calculator") return <NoShowCalculator key={key} />;
+    if (media.kind === "audio") {
+      return (
+        <figure key={key} className="rounded-2xl border border-cream-300 bg-cream-100 p-5">
+          <figcaption className="mb-3 text-sm font-bold text-ink-900">{media.title}</figcaption>
+          <audio controls preload="none" src={media.src} className="w-full" />
+        </figure>
+      );
+    }
+    return (
+      <figure key={key}>
+        <iframe
+          src={media.embedUrl}
+          title={media.title}
+          loading="lazy"
+          allowFullScreen
+          className="aspect-video w-full rounded-2xl border-0"
+        />
+        <figcaption className="mt-2 text-sm text-ink-700">{media.caption}</figcaption>
+      </figure>
     );
   }
   const table = parseTable(block);

@@ -55,7 +55,7 @@ export function articleSchema(post: Post) {
       ...(post.publishedAt ? { datePublished: post.publishedAt, dateModified: post.publishedAt } : {}),
       inLanguage: "fa-IR",
       url,
-      wordCount: post.body.join(" ").split(/\s+/).filter(Boolean).length,
+      wordCount: post.body.filter((b) => !b.startsWith("@[")).join(" ").split(/\s+/).filter(Boolean).length,
       articleSection: post.category,
       isPartOf: { "@id": "https://medilinkapp.online#website" },
       about: { "@id": "https://medilinkapp.online#software" },
@@ -81,6 +81,10 @@ export function articleSchema(post: Post) {
     }
     if (faq.length) graph.push({ "@type": "FAQPage", mainEntity: faq });
   }
+  for (const block of post.body) {
+    const node = mediaSchema(block, url);
+    if (node) graph.push(node);
+  }
   return { "@context": "https://schema.org", "@graph": graph };
 }
 
@@ -105,4 +109,73 @@ export function parseTable(block: string): Table | null {
     return head.map((_, i) => cells[i] ?? "");
   });
   return { head, rows };
+}
+
+export type Media =
+  | { kind: "video"; id: string; title: string; caption: string; thumb: string; date: string; duration: string; embedUrl: string }
+  | { kind: "audio"; src: string; title: string; duration: string }
+  | { kind: "calculator"; name: "no-show" };
+
+/**
+ * بلوکِ رسانه: `@[video](شناسه‌ی آپارات|عنوان|توضیح|تصویر|تاریخ ISO|مدت ISO)`، `@[audio](آدرس|عنوان|مدت ISO)` یا `@[calculator](no-show)`.
+ * آدرسِ iframe همیشه از شناسه ساخته می‌شود و صدا فقط از خودِ سایت پخش می‌شود؛ متنِ مقاله نمی‌تواند iframe یا میزبانِ دلخواه وارد کند.
+ */
+export function parseMedia(block: string): Media | null {
+  const m = block.match(/^@\[(video|audio|calculator)\]\((.+)\)$/);
+  if (!m) return null;
+  const a = m[2].split("|").map((x) => x.trim());
+  if (m[1] === "calculator") return a[0] === "no-show" ? { kind: "calculator", name: "no-show" } : null;
+  if (m[1] === "audio") {
+    const target = classifyHref(a[0]);
+    return target?.local ? { kind: "audio", src: target.href, title: a[1] ?? "", duration: a[2] ?? "" } : null;
+  }
+  if (!/^[a-z0-9]{5,12}$/i.test(a[0])) return null;
+  return {
+    kind: "video",
+    id: a[0],
+    title: a[1] ?? "",
+    caption: a[2] ?? "",
+    thumb: safeImageSrc(a[3] ?? "") ?? "",
+    date: a[4] ?? "",
+    duration: a[5] ?? "",
+    embedUrl: `https://www.aparat.com/video/video/embed/videohash/${a[0]}/vt/frame`,
+  };
+}
+
+/** اسکیمای ویدیو، صدا و ابزارِ داخلِ مقاله. */
+function mediaSchema(block: string, url: string): Record<string, unknown> | null {
+  const media = parseMedia(block);
+  if (!media) return null;
+  if (media.kind === "video") {
+    if (!media.thumb || !media.date) return null;
+    return {
+      "@type": "VideoObject",
+      name: media.title,
+      description: media.caption || media.title,
+      thumbnailUrl: [media.thumb],
+      uploadDate: media.date,
+      ...(media.duration ? { duration: media.duration } : {}),
+      embedUrl: media.embedUrl,
+    };
+  }
+  if (media.kind === "audio") {
+    return {
+      "@type": "AudioObject",
+      name: media.title,
+      contentUrl: `https://medilinkapp.online${media.src}`,
+      encodingFormat: "audio/mpeg",
+      ...(media.duration ? { duration: media.duration } : {}),
+      inLanguage: "fa-IR",
+    };
+  }
+  return {
+    "@type": "WebApplication",
+    name: "ماشین‌حساب نوبت‌های خالی کلینیک",
+    url: `${url}#no-show-calculator`,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Any",
+    inLanguage: "fa-IR",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  };
 }
