@@ -24,12 +24,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = getService(slug);
   if (!service) return {};
 
+  const title = `${service.seoTitle ?? service.title} | مدیلینک`;
   return {
-    title: `${service.title} | مدیلینک`,
+    title,
     description: service.description,
     alternates: { canonical: `/services/${service.slug}` },
     openGraph: {
-      title: `${service.title} | مدیلینک`,
+      title,
       description: service.description,
       url: `/services/${service.slug}`,
     },
@@ -68,7 +69,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                 {tagline}
               </span>
               <h1 className="text-4xl md:text-6xl font-black text-ink-900 mt-2 mb-4 leading-tight">
-                {title}
+                {service.h1 ?? title}
               </h1>
               <p className="text-lg text-ink-700 leading-relaxed mb-8">
                 {description}

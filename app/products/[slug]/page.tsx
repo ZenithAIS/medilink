@@ -13,6 +13,7 @@ import { checkoutHrefForSlug } from "@/app/lib/packages";
 import { buyLabel } from "@/app/lib/zarinpal";
 import { jsonLdScriptProps } from "@/app/lib/json-ld";
 import { siteUrl } from "@/app/lib/site";
+import { softwareOffer } from "@/app/lib/software-schema";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -61,7 +62,7 @@ export default async function ProductPage({ params }: Props) {
         inLanguage: "fa-IR",
         url,
         publisher: { "@id": `${siteUrl}#organization` },
-        isPartOf: { "@id": `${siteUrl}#software` },
+        offers: softwareOffer,
       },
       {
         "@type": "FAQPage",

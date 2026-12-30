@@ -12,6 +12,8 @@ export type Service = Product;
 export const services: Service[] = [
   {
     slug: "medical-seo",
+    h1: "سئو سایت پزشکی و کلینیک",
+    seoTitle: "سئو سایت پزشکی، مطب و کلینیک؛ روند کار و گزارش ماهانه",
     title: "سئوی تخصصی سایت‌های پزشکی",
     tagline: "دیده‌شدن در جستجوی گوگل، برای بیمارهای واقعی",
     description:
@@ -59,6 +61,8 @@ export const services: Service[] = [
   },
   {
     slug: "ai-website-design",
+    h1: "طراحی سایت پزشکی و کلینیک",
+    seoTitle: "طراحی سایت پزشکی و کلینیک با دستیار هوش مصنوعی",
     title: "طراحی سایت هوشمند متصل به هوش مصنوعی",
     tagline: "سایتی که خودش با بازدیدکننده گفتگو می‌کند",
     description:

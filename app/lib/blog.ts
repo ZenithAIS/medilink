@@ -41,7 +41,8 @@ function toPost(row: PostRow): Post {
     date: row.published_at ? new Date(row.published_at).toLocaleDateString("fa-IR") : "",
     publishedAt: row.published_at ? new Date(row.published_at).toISOString() : undefined,
     readingTime: `${minutes.toLocaleString("fa-IR")} دقیقه`,
-    cover: row.cover_image ?? undefined,
+    // کاورهای قدیمی با دامنه‌ی خود سایت ذخیره شده‌اند؛ next/image آدرس نسبی می‌خواهد.
+    cover: row.cover_image?.replace(/^https?:\/\/(www\.)?medilinkapp\.online(?=\/)/, "") || undefined,
     body: row.content
       .split(/\n\s*\n/)
       .map((p) => p.trim())

@@ -11,12 +11,15 @@ import Commitments from "./components/Commitments";
 import Faq from "./components/Faq";
 import FinalCta from "./components/FinalCta";
 import LatestPosts from "./components/LatestPosts";
+import { jsonLdScriptProps } from "./lib/json-ld";
+import { softwareSchema } from "./lib/software-schema";
 
 export const revalidate = 300;
 
 export default function Home() {
   return (
     <main>
+      <script {...jsonLdScriptProps(softwareSchema)} />
       <Hero />
       <TrustBar />
       <ProductVideo />

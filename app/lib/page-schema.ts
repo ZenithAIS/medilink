@@ -38,6 +38,7 @@ export function pageSchema(path: string) {
   let acc = "";
   for (const s of segs) {
     acc += "/" + s;
+    if (acc === "/blog/page") continue; // خودش صفحه نیست
     crumbs.push({ name: segmentName(s), url: siteUrl + acc });
   }
   const url = siteUrl + (path === "/" ? "" : path);

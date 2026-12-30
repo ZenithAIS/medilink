@@ -98,16 +98,16 @@ export default function ChatWidget() {
           setOpen((o) => !o);
         }}
         aria-label={open ? "بستن گفتگو" : "گفتگو با دستیار مدیلینک"}
-        className="fixed bottom-24 left-5 z-50 flex h-14 w-14 items-center justify-center rounded-full gradient-primary text-white shadow-lg transition-transform hover:scale-105"
+        className="fixed bottom-2.5 left-3 z-50 flex h-11 w-11 sm:bottom-24 sm:left-5 sm:h-14 sm:w-14 items-center justify-center rounded-full gradient-primary text-white shadow-lg transition-transform hover:scale-105"
       >
-        {open ? <span className="text-2xl leading-none">×</span> : <IconChat className="h-7 w-7" />}
+        {open ? <span className="text-2xl leading-none">×</span> : <IconChat className="h-6 w-6 sm:h-7 sm:w-7" />}
       </button>
 
       {open && state && (
         <div
           role="dialog"
           aria-label="گفتگو با دستیار مدیلینک"
-          className="fixed bottom-40 left-4 right-4 z-50 flex max-h-[70vh] flex-col overflow-hidden rounded-2xl border border-cream-300 bg-white shadow-2xl sm:left-5 sm:right-auto sm:w-[370px]"
+          className="fixed bottom-20 sm:bottom-40 left-4 right-4 z-50 flex max-h-[70vh] flex-col overflow-hidden rounded-2xl border border-cream-300 bg-white shadow-2xl sm:left-5 sm:right-auto sm:w-[370px]"
         >
           <div className="gradient-primary px-4 py-3 text-white">
             <p className="m-0 text-sm font-extrabold">دستیار مدیلینک</p>

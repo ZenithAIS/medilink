@@ -1,3 +1,5 @@
+import { jsonLdScriptProps } from "@/app/lib/json-ld";
+import { softwareSchema } from "@/app/lib/software-schema";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/app/components/PageHero";
@@ -18,6 +20,7 @@ export const metadata: Metadata = {
 export default function PricingPage() {
   return (
     <main>
+      <script {...jsonLdScriptProps(softwareSchema)} />
       <PageHero
         badge="تعرفه‌ها"
         title="هر بخش را جداگانه"

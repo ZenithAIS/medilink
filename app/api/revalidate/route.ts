@@ -23,6 +23,7 @@ function handle(request: NextRequest) {
   }
   revalidatePath("/sitemap.xml");
   revalidatePath("/blog");
+  revalidatePath("/blog/page/[page]", "page");
   revalidatePath("/blog/[slug]", "page");
   revalidatePath("/");
   return NextResponse.json({ ok: true, revalidated: ["/sitemap.xml", "/blog", "/blog/[slug]", "/"] }, { headers: HEADERS });
