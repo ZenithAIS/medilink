@@ -23,6 +23,7 @@ const G = {
   "clinic-seo": "سئو مطب؛ چطور بیماران محله شما را در گوگل پیدا کنند",
   "clinic-patient-acquisition": "جذب بیمار برای کلینیک: از گوگل و اینستاگرام تا بیمار وفادار",
   "beauty-clinic-software": "نرم افزار کلینیک زیبایی؛ راهنمای انتخاب",
+  "dental-practice-software": "نرم‌افزار دندانپزشکی؛ امکانات لازم و تست پیش از خرید",
   "online-patient-intake": "فرم پذیرش آنلاین بیمار",
 } as const;
 
@@ -34,6 +35,7 @@ export const relatedGuides: Record<string, Guide[]> = {
   "clinic-management": pick("clinic-management-software", "electronic-patient-record", "clinic-financial-management", "paperless-clinic", "cloud-vs-onprem-clinic-software"),
   "appointment-automation": pick("online-appointment-booking", "smart-waitlist", "prepaid-appointment-booking", "reduce-no-show-rate"),
   "beauty-clinic-software": pick("beauty-clinic-software", "online-patient-intake", "clinic-financial-management", "patient-follow-up"),
+  "dental-clinic-software": pick("dental-practice-software", "electronic-patient-record", "clinic-financial-management", "online-appointment-booking"),
   "ai-assistant": pick("medical-chatbot", "voice-assistant-clinic", "smart-triage"),
   "sms-automation": pick("appointment-reminder-sms", "patient-follow-up", "waiting-room-text", "reduce-no-show-rate"),
   "medical-bi": pick("clinic-kpi-reports", "multi-branch-clinic-dashboard", "clinic-financial-management"),
